@@ -2,6 +2,7 @@ param(
     [string]$OutputDir = (Join-Path $PSScriptRoot 'checkpoints'),
     [int]$IntervalSeconds = 2,
     [string]$TempRoot = $env:TEMP,
+    [string]$SessionName,
     [switch]$Once
 )
 $ErrorActionPreference = 'Stop'
@@ -12,6 +13,9 @@ Write-Host "Watching $TempRoot for InvertedPendulum-* / latest.pt. Ctrl+C to sto
 Write-Host "Backup destination: $OutputDir"
 while ($true) {
     $dirs = Get-ChildItem -LiteralPath $TempRoot -Directory -Filter 'InvertedPendulum-*' -ErrorAction SilentlyContinue
+    if ($SessionName) {
+        $dirs = $dirs | Where-Object Name -eq $SessionName
+    }
     foreach ($dir in $dirs) {
         $source = Join-Path $dir.FullName 'latest.pt'
         if (!(Test-Path -LiteralPath $source -PathType Leaf)) { continue }
