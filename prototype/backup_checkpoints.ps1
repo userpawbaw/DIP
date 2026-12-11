@@ -1,4 +1,9 @@
-param([string]$OutputDir = (Join-Path $PSScriptRoot 'checkpoints'), [int]$IntervalSeconds = 2, [string]$TempRoot = $env:TEMP)
+param(
+    [string]$OutputDir = (Join-Path $PSScriptRoot 'checkpoints'),
+    [int]$IntervalSeconds = 2,
+    [string]$TempRoot = $env:TEMP,
+    [switch]$Once
+)
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
 $seen = @{}
@@ -26,5 +31,6 @@ while ($true) {
             Write-Host "Saved: $name"
         } catch { Write-Warning $_.Exception.Message } finally { if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Force } }
     }
+    if ($Once) { break }
     Start-Sleep -Seconds ([Math]::Max(1,$IntervalSeconds))
 }

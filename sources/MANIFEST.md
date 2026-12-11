@@ -8,3 +8,5 @@
 | `DIP_Phase0_Starter.zip` | `613f12f32a241d163aa34cdd23d90ffaee157dd6b6b659661160d783adb3df19` |
 
 이전 계획 v1은 로컬 묶음 `docs/Research_Plan_v1.md`에 보존. `prototype/`은 이전 ZIP의 소스 6개를 그대로 복사한 것. `sources/` 안의 원본은 공개 push 대상에서 제외한다.
+
+Windows Phase 0에서 사용한 릴리스의 `DIP.Balancing.zip`은 표의 `DIP(Balancing).zip`과 SHA256이 일치했다. [DIP 릴리스 dat](https://github.com/userpawbaw/DIP/releases/tag/dat)

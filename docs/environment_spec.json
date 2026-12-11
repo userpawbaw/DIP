@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "95d8c4544c7a3f760b18c2d3c2bf57e791a411febf4b26435b0616843fefc4ce",
+  "executable_sha256": "c2895b26517acfddd7f28666b173ec4bf0f23ca628bea8a0d3e08e9d1521befe",
+  "environment": "double",
+  "mujoco_version": "3.3.7",
+  "integrator": "RK4",
+  "physics_timestep_s": 0.01,
+  "xml_declared_frame_skip": 2,
+  "effective_frame_skip": 5,
+  "control_timestep_s": 0.05,
+  "horizon_steps": 1000,
+  "termination": "tip site z <= 1.0 m",
+  "action_range": [-1.0, 1.0],
+  "motor_gear": 500,
+  "cart_joint_range_m": [-1.0, 1.0],
+  "reset": {
+    "rng": "numpy.random.default_rng(seed)",
+    "qpos_noise_uniform": [-0.1, 0.1],
+    "qvel_noise_normal_std": 0.1,
+    "gui_evaluation_seeds": [0, 1, 2, 3, 4]
+  },
+  "reward_callback_state": ["cart_x", "wrapped_lower_absolute_angle", "wrapped_upper_absolute_angle", "cart_velocity", "lower_absolute_angular_velocity", "upper_absolute_angular_velocity"],
+  "reward_callback_timing": "post_step_state_then_scalar_action",
+  "policy_state": ["cart_x", "sin_lower_joint", "sin_relative_joint", "cos_lower_joint", "cos_relative_joint", "cart_velocity", "lower_joint_velocity", "relative_joint_velocity", "cart_constraint_force"],
+  "policy_velocity_and_force_clip": [-10.0, 10.0],
+  "sac_actor": {
+    "checkpoint_format": 3,
+    "hidden_dims": [256, 256],
+    "activation": "ReLU",
+    "evaluation_action": "tanh(mean)",
+    "has_training_state": false
+  },
+  "training": {
+    "random_action_steps": 10000,
+    "updates_from_step": 4000,
+    "update_block_size": 50,
+    "evaluation_interval_steps": 5000
+  },
+  "score": {
+    "angle_threshold_degrees_exclusive": 10,
+    "lecture_cart_cost": 0.2,
+    "checker_cart_cost_default": 0.1,
+    "lecture_and_checker_action_cost": 0.05,
+    "gui_history": "DoublePendulum.benchmark_reward, summed including the final transition"
+  }
+}
