@@ -44,7 +44,7 @@ def compare(tables):
     return {"development_seeds": len(expected), "scores": summaries, "paired": pairs}, scores
 
 
-def plot(scores, destination):
+def plot(scores, destination, train_seed):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -55,7 +55,7 @@ def plot(scores, destination):
         ax.step([ordered[0], *ordered], [i / len(ordered) for i in range(len(ordered) + 1)],
                 where="post", linewidth=2, label=label)
     ax.set(xlabel="Lecture score", ylabel="Fraction at or below score",
-           title="100,000 training steps · training seed 0", ylim=(0, 1.02))
+           title=f"100,000 training steps · training seed {train_seed}", ylim=(0, 1.02))
     ax.grid(alpha=0.2)
     ax.legend(loc="upper left")
     fig.savefig(destination, dpi=170)
@@ -67,10 +67,11 @@ def main():
     parser.add_argument("a", type=Path)
     parser.add_argument("margin", type=Path)
     parser.add_argument("--plot", type=Path)
+    parser.add_argument("--train-seed", type=int, default=0, help="Training seed shown in the plot title")
     args = parser.parse_args()
     result, scores = compare([load_development(path) for path in (args.r0, args.a, args.margin)])
     if args.plot:
-        plot(scores, args.plot)
+        plot(scores, args.plot, args.train_seed)
     print(json.dumps(result, indent=2, allow_nan=False))
 
 
