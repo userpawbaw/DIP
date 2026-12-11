@@ -1,0 +1,10 @@
+/sources/*.zip
+/sources/*.pdf
+*.exe
+*.pt
+*.pth
+/checkpoints/
+/prototype/checkpoints/
+/runs/
+__pycache__/
+.venv/
