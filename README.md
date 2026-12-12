@@ -6,3 +6,5 @@
 Phase 1의 설계 이행 여부와 손실 분해는 [실험 강평](docs/PHASE1_AUDIT.md)에, 다음 실행의 부모 모델·비용·판정 기준은 [Phase 2 실행 설계](docs/PHASE2_PLAN.md)에 정리했다.
 
 [보상 설계와 개선 과정](docs/REWARD_STUDY.md) · [Phase 2 첫 진단 결과](docs/PHASE2_DIAGNOSIS.md)
+
+[추가 SAC 학습과 봉인 평가 계약](docs/PHASE3_FREEZE.md) · [봉인 평가 결과와 비용 비교](docs/PHASE3_RESULTS.md)
