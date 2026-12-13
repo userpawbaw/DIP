@@ -1,5 +1,7 @@
 """Verify a fixed GUI-trained actor through the release viewer's reset and action functions."""
+import argparse
 import csv
+from threading import Event
 import hashlib
 import sys
 import tempfile
@@ -14,13 +16,22 @@ from phase2_diagnose import DIGESTS
 
 
 def main():
-    pt, = Path("runs/gui-smoke-checkpoints").glob("*425F646FB79A.pt")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--view", type=Path, help="Replay a trusted local actor checkpoint")
+    parser.add_argument("--seconds", type=float, default=0)
+    args = parser.parse_args()
+    if args.view:
+        from evaluate_dip import load_actor
+        pt = args.view
+        load_actor(pt)
+    else:
+        pt, = Path("runs/gui-smoke-checkpoints").glob("*425F646FB79A.pt")
     raw = pt.read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == DIGESTS[0]
+    if not args.view:
+        assert hashlib.sha256(raw).hexdigest() == DIGESTS[0]
     archive = verified_archive(Path("runs/original/DoubleInvertedPendulum.exe"))
     packed = archive.open_embedded_archive("PYZ.pyz")
-    with Path("runs/phase1-r0-s0-100000.csv").open() as stream:
-        saved = {int(r["eval_seed"]): r for r in csv.DictReader(stream)}
+
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         (folder/"assets").mkdir()
@@ -35,6 +46,11 @@ def main():
         learning.configure_cpu()
         actor, payload = learning.load_policy_bytes(raw)
         env = environment.make_environment("double",payload["seed"]+200000)
+        if args.view:
+            viewer.play_basic(actor, payload, env, None, Event(), {"seconds": args.seconds})
+            return
+        with Path("runs/phase1-r0-s0-100000.csv").open() as stream:
+            saved = {int(r["eval_seed"]): r for r in csv.DictReader(stream)}
         hashes = []
         for i in range(6):
             state = viewer.reset_view_episode(env,i)
